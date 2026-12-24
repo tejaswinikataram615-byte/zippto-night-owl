@@ -1,0 +1,13 @@
+question,answer
+Q1,"[{""delivered_orders"": 316981}]"
+Q2,"[{""city"": ""Bengaluru"", ""net_gmv"": 32123771.74}, {""city"": ""Mumbai"", ""net_gmv"": 29164027.49}, {""city"": ""Gurugram"", ""net_gmv"": 17017372.66}, {""city"": ""Hyderabad"", ""net_gmv"": 16815852.52}]"
+Q3,"[{""night_share_pct"": 16.8904}]"
+Q4,"[{""period"": ""night"", ""aov"": 475.08}, {""period"": ""day"", ""aov"": 575.3}]"
+Q5,"[{""period"": ""night"", ""on_time_pct"": 80.3122}, {""period"": ""day"", ""on_time_pct"": 66.584}]"
+Q6,"[{""period"": ""night"", ""cm_per_order"": -21.5218}, {""period"": ""day"", ""cm_per_order"": 97.1743}]"
+Q7,"[{""city"": ""Hyderabad"", ""cm_per_night_order"": -52.1431}, {""city"": ""Gurugram"", ""cm_per_night_order"": -50.6547}, {""city"": ""Mumbai"", ""cm_per_night_order"": -9.4084}, {""city"": ""Bengaluru"", ""cm_per_night_order"": -1.7692}]"
+Q8,"[{""night_repeat_pct"": 85.7159}]"
+Q9,"[{""period"": ""night"", ""refund_rate_pct"": 2.7188}, {""period"": ""day"", ""refund_rate_pct"": 1.8104}]"
+Q10,"[{""duplicate_rows_removed"": 3702}]"
+Q11,"[{""utc_rows"": 102224}]"
+Q12,"[{""experiment_group"": ""free_delivery"", ""users"": 21098, ""night_orders"": 15754, ""per_user"": 0.746706}, {""experiment_group"": ""control"", ""users"": 20902, ""night_orders"": 13589, ""per_user"": 0.650129}]"

@@ -1,0 +1,13 @@
+city,band,orders,margin_before_store,store_cost,margin_per_order
+Bengaluru,1 night 00-03,10070,497384.28,515200.0,-1.77
+Bengaluru,3 day 06-21,43722,4280655.1,0.0,97.91
+Bengaluru,4 late 22-23,4957,440440.26,0.0,88.85
+Gurugram,1 night 00-03,5239,249820.05,515200.0,-50.65
+Gurugram,3 day 06-21,23159,2280125.89,0.0,98.46
+Gurugram,4 late 22-23,2611,235676.23,0.0,90.26
+Hyderabad,1 night 00-03,5061,251303.83,515200.0,-52.14
+Hyderabad,3 day 06-21,23025,2251309.39,0.0,97.78
+Hyderabad,4 late 22-23,2556,233539.62,0.0,91.37
+Mumbai,1 night 00-03,8973,430778.42,515200.0,-9.41
+Mumbai,3 day 06-21,39821,3898850.87,0.0,97.91
+Mumbai,4 late 22-23,4532,409716.4,0.0,90.41

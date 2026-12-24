@@ -1,0 +1,13 @@
+check,value
+raw_rows,340249
+duplicates_removed,3702
+test_rows,900
+cancelled_rows,8661
+refund_rows,10005
+delivered_orders,316981
+utc_rows_converted,102224
+unmapped_city_rows,0
+unmatched_refunds,0
+refund_rows_stamped_night_before_launch,1461
+delivered_night_orders_before_launch,0
+reconciles,True

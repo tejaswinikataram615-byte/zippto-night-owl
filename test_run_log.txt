@@ -1,0 +1,15 @@
+test_q1_q10_q11 (test_all.CrossCheck.test_q1_q10_q11) ... ok
+test_q2 (test_all.CrossCheck.test_q2) ... ok
+test_q3_q4_q5_q9 (test_all.CrossCheck.test_q3_q4_q5_q9) ... ok
+test_q6_q7 (test_all.CrossCheck.test_q6_q7) ... ok
+test_q8_q12 (test_all.CrossCheck.test_q8_q12) ... ok
+test_dashboard_matches_answers (test_all.Outputs.test_dashboard_matches_answers) ... ok
+test_memo_has_margin (test_all.Outputs.test_memo_has_margin) ... ok
+test_reconciles (test_all.Outputs.test_reconciles) ... ok
+test_all_filters_and_reconciliation (test_dashboard.Dashboard.test_all_filters_and_reconciliation) ... ok
+test_boundaries_dedupe_refund_margin (test_edges.Edges.test_boundaries_dedupe_refund_margin) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 3.121s
+
+OK

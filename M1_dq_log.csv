@@ -1,0 +1,7 @@
+issue,detection,fix,rows_affected,rows_before,rows_after
+Duplicates,order_id repeated,keep app row,3702,340249,336547
+Test orders,is_test TRUE,remove,900,336547,335647
+Cancelled,status,exclude,8661,335647,326986
+Refund rows,status REFUNDED,move to refunds table,10005,326986,316981
+UTC timestamps,legacy_pos,add 330 minutes,102224,340249,340249
+City spellings,13 raw values,map to 4 cities,340249,340249,340249

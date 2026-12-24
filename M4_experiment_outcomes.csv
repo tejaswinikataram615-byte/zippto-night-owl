@@ -1,0 +1,5 @@
+metric,free_delivery,control,difference,lift_pct,ci_low,ci_high,p_raw,p_holm
+Conversion (share with a night order),0.21528,0.21175,0.00353,1.66753,-0.00409,0.01142,0.36798,0.73595
+Night orders per user,0.74671,0.65013,0.09658,14.855,0.06804,0.12494,0.0,0.0
+Night order value (Rs),475.53594,474.54272,0.99322,0.2093,-4.17087,6.3021,0.71226,0.73595
+Margin per user before store cost (Rs),27.82105,40.29844,-12.47739,-30.96246,-14.20275,-10.86607,0.0,0.0

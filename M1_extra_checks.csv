@@ -1,0 +1,10 @@
+check,rows
+delivered_discount_above_gmv,0
+delivered_nonpositive_gmv,0
+delivered_missing_minutes,0
+refund_above_order_gmv,0
+orphan_customers,0
+orphan_stores,0
+orphan_riders,0
+orders_working_rows,338909
+orders_csv_rows,340249
