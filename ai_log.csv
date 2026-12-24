@@ -1,0 +1,5 @@
+date,task,ai_output,check,outcome,was_wrong
+2026-12-24,Pipeline and 12 answers,SQL and Python,pandas recomputation,matched,no
+2026-12-24,Dashboard,HTML and JavaScript,compared with answers and screenshots,matched,no
+before 2026-12-24,Raw data profiling in SDD,flagged pre-launch night rows,row-level check,refund rows,yes (interpretation)
+2026-12-24,M4 completeness,first build marked M4 PASS,review against SDD 9.1,missing checks added,yes
