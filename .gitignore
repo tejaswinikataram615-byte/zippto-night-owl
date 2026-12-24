@@ -1,0 +1,11 @@
+data/
+*.csv.gz
+orders*.csv
+orders*.xlsx
+customers.csv
+riders.csv
+experiment_assignment.csv
+cost_sheet.json
+cost_rider_by_hour*.csv
+__pycache__/
+02_dashboard/orders_local.js
