@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zippto Night Owl dashboard</title>
+<style>*{box-sizing:border-box}:root{color-scheme:light dark;--line:#8885}body{font-family:system-ui,sans-serif;max-width:960px;margin:auto;padding:16px}
+select,button{font:inherit;padding:6px;margin:3px}button.on{font-weight:700;border-bottom:3px solid #e0782f}
+.k{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:10px;margin:4px;min-width:130px}.k b{display:block;font-size:1.4em}
+.w{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:6px;text-align:right}td:first-child,th:first-child{text-align:left}
+.bar{display:inline-block;height:10px;background:#e0782f}</style></head><body>
+<h1>Zippto Night Owl</h1><p>Delivered orders, cleaned data. Night = 00:00–04:00 IST. Launch = week 9 (28 Sep 2026).</p>
+<div id="filters"></div><nav id="nav"></nav><main id="out"></main>
+<script src="data.js"></script><script src="extra.js"></script><script src="calc.js"></script><script src="orders_local.js" onerror="void 0"></script><script>
+const $=id=>document.getElementById(id),num=(v,d=0)=>isFinite(v)?v.toLocaleString("en-IN",{maximumFractionDigits:d,minimumFractionDigits:d}):"–";
+const cities=[...new Set(D.cube.map(r=>r[0]))].sort();let f={city:"all",band:"night",week:"all",group:"all",since:true},page="Overview";
+const opts={city:["all",...cities],band:["all","night","early","day","late"],week:["all",...Array.from({length:16},(_,i)=>""+(i+1))],group:["all","free_delivery","control"]};
+for(const k in opts){const l=document.createElement("label");l.textContent=k+" ";const s=document.createElement("select");
+ s.innerHTML=opts[k].map(o=>`<option>${o}</option>`).join("");s.value=f[k];s.onchange=()=>{f[k]=s.value;if(k=="city")f.store="";draw()};l.append(s);$("filters").append(l)}
+const c=document.createElement("label");c.innerHTML='<input type="checkbox" checked> since launch';c.firstChild.onchange=e=>{f.since=e.target.checked;draw()};$("filters").append(c);
+for(const p of ["Overview","Unit economics","Experiment","Drill-down","Data quality","Bonus","Ask the data","Report & memo"]){const b=document.createElement("button");b.textContent=p;b.onclick=()=>{page=p;draw()};$("nav").append(b)}
+const table=(h,r)=>`<div class="w"><table><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr>${r.map(x=>`<tr>${x.map(y=>`<td>${y}</td>`).join("")}</tr>`).join("")}</table></div>`;
+const card=(a,b)=>`<div class="k">${a}<b>${b}</b></div>`;
+const bars=(r)=>{const m=Math.max(...r.map(x=>Math.abs(x[1])))||1;return table(["","Value",""],r.map(x=>[x[0],num(x[1],1),`<span class="bar" style="width:${Math.abs(x[1])/m*120}px;background:${x[1]<0?"#c0392b":"#e0782f"}"></span>`]))};
+const line=(name,g)=>{const k=kpis(D,g);return[name,num(k.n),num(k.aov,2),num(k.ontime,2),num(k.margin,2)]};
+const H=["Orders","AOV ₹","On-time %","Margin/order ₹"];
+function draw(){[...$("nav").children].forEach(b=>b.className=b.textContent==page?"on":"");const k=kpis(D,f);let h="";
+ const note=`<p><small>${k.cost?"Margin includes ₹"+num(k.cost)+" night store cost.":"Margin is before night store cost (day hours, or one experiment group, where store cost cannot be split)."}</small></p>`;
+ if(page=="Overview")h=card("Orders",num(k.n))+card("GMV ₹",num(k.gmv))+card("Net GMV ₹",num(k.net))+card("AOV ₹",num(k.aov,2))+card("On-time %",num(k.ontime,2))+card("Margin/order ₹",num(k.margin,2))+card("Repeat % (this selection)",num(D.repeat[[f.city,f.band,f.week,f.group,+f.since].join("|")],2))+note;
+ if(page=="Unit economics")h="<h2>Margin per order by city (₹)</h2>"+bars(cities.map(x=>[x,kpis(D,{...f,city:x}).margin]))+"<h2>By city</h2>"+table(["City",...H],cities.map(x=>line(x,{...f,city:x})))+"<h2>By hour band</h2>"+table(["Band",...H],["night","early","day","late"].map(x=>line(x,{...f,band:x})))+note+"<h2>Night margin sensitivity (since launch)</h2>"+table(["Variant","₹/order"],Object.entries(D.sensitivity).map(([a,b])=>[a,num(b,2)]));
+ if(page=="Experiment"){const x=D.experiment;h="<p>Fixed view, all users since launch. Filters do not apply.</p>"+table(["Outcome","Free","Control","Difference","95% CI","Holm p"],x.outcomes.map(o=>[o.metric,num(o.free_delivery,3),num(o.control,3),num(o.difference,3),num(o.ci_low,3)+" to "+num(o.ci_high,3),o.p_holm.toExponential(1)]))+"<h2>Order lift by week</h2>"+table(["Week","Lift %",""],x.weekly.map(w=>[w.week,num(w.lift_pct,1),`<span class="bar" style="width:${Math.max(0,w.lift_pct)*4}px"></span>`]))}
+ if(page=="Drill-down"){if(f.city=="all")h="<h2>Choose a city above, then a store</h2>"+table(["City",...H],cities.map(x=>line(x,{...f,city:x})));
+  else{const st=[...new Set(D.cube.filter(r=>r[0]==f.city).map(r=>r[1]))].sort();
+  const R=rows(D,f),hrs=Array.from({length:24},(_,i)=>[i,num(R.filter(r=>r[3]==i).reduce((t,r)=>t+r[5],0))]);
+  const sel=`<label>store <select id="st"><option value="">all stores</option>${st.map(x=>`<option ${x==f.store?"selected":""}>${x}</option>`).join("")}</select></label>`;
+  let list="<p>The order list is kept private. It appears only on your computer after running the pipeline.</p>";
+  if(window.ORDERS){const [lo,hi]=BANDS[f.band];list=table(["Time (IST)","Store","GMV ₹","On time"],ORDERS.filter(o=>o[0]==f.city&&(!f.store||o[1]==f.store)&&(f.week=="all"||o[2]==+f.week)&&o[3]>=lo&&o[3]<=hi&&(f.group=="all"||o[4]==f.group)&&(!f.since||o[5])).slice(0,50).map(o=>[o[6],o[1],o[7],o[8]?"yes":"no"]))}
+  h="<h2>Stores in "+f.city+"</h2>"+sel+table(["Store",...H],st.map(s=>line(s,{...f,store:s})))+"<h2>Hours (current filters)</h2>"+table(["Hour","Orders"],hrs)+(f.store?"<h2>Riders, since launch (not affected by other filters)</h2>"+table(["Rider","Orders","On-time %"],D.riders.filter(r=>r[0]==f.store).map(r=>[r[1],r[2],r[3]])):"")+"<h2>Orders (first 50)</h2>"+list}h+=note}
+ if(page=="Bonus"){const B=D.bonus;h="<h2>Day orders per user</h2>"+table(["Group","Users","8 weeks before","8 weeks after"],[["Night users",B.night_users],["Others",B.other_users]].map(([n,x])=>[n,num(x.users),num(x.pre,2),num(x.post,2)]))+`<p>Difference-in-differences: ${num(B.difference_in_differences,3)}. Not causal. Randomised free vs control difference: ${num(B.randomised_day_orders.diff,3)} (95% ${B.randomised_day_orders.ci.map(v=>num(v,3)).join(" to ")}).</p><h2>4-week night order forecast</h2><p>Simple models; low and high are a rough range from recent daily errors.</p>`+Object.entries(B.forecast).map(([c,v])=>`<h3>${c} (${v.model}, daily error ${num(v.mae,1)})</h3>`+table(["Week","Forecast","Low","High"],v.weeks.map(w=>[w.week,num(w.forecast),num(w.low),num(w.high)]))).join("")}
+ if(page=="Ask the data")h='<p>Type a question, for example "refund rate" or "margin by city". It picks one of the 12 verified queries.</p><input id="ask" style="width:100%;font:inherit;padding:8px" aria-label="question"><button id="go">Ask</button><div id="ans"></div>';
+ if(page=="Report & memo")h=D.memo.map(m=>`<h2>${m[0]}</h2><p>${m[1]}</p>`).join("")+"<h2>The 12 answers</h2>"+table(["Q","Answer"],D.report.map(r=>["Q"+r[0]+". "+r[1],r[2]]));
+ if(page=="Data quality")h=table(["Check","Value"],Object.entries(D.data_quality).map(([a,b])=>[a.replaceAll("_"," "),String(b)]));
+ $("out").innerHTML=h;
+ if($("st"))$("st").onchange=e=>{f.store=e.target.value;draw()};
+ if($("go"))$("go").onclick=()=>{const t=$("ask").value.toLowerCase(),i=KEYS.findIndex(k=>k.test(t));
+  $("ans").innerHTML=i<0?"<p>No verified query matches. Try: delivered, net gmv, night share, order value, on-time, margin, city margin, repeat, refund, duplicate, utc, experiment.</p>":`<h3>Q${i+1}. ${D.report[i][1]}</h3><p>${D.report[i][2]}</p><pre style="white-space:pre-wrap">${D.sql[i].replaceAll("<","&lt;")}</pre>`}}
+const KEYS=[/delivered/,/gmv|revenue/,/share/,/order value|aov/,/on.?time|late/,/^(?!.*city).*(margin|profit|money)/,/city/,/repeat|habit/,/refund/,/duplicate/,/utc|timestamp/,/experiment|free|lift/];
+draw();
+</script></body></html>
